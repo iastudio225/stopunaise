@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ShoppingCart, Phone, Mail, MessageCircle, Truck, Shield, Bug, Droplets, CheckCircle } from 'lucide-react';
+import { supabase } from './lib/supabase';
 
 interface Product {
   id: string;
@@ -55,9 +56,29 @@ function App() {
     total: 0,
     isFreeDelivery: false
   });
+  
+  const [productImageUrl, setProductImageUrl] = useState<string>('');
 
   const dosingKitPrice = 1000;
 
+  // Get product image from Supabase Storage
+  useEffect(() => {
+    const getProductImage = async () => {
+      try {
+        const { data } = supabase.storage
+          .from('products')
+          .getPublicUrl('sniper_bottle.jpg');
+        
+        setProductImageUrl(data.publicUrl);
+      } catch (error) {
+        console.error('Error loading product image:', error);
+        // Fallback to placeholder if image fails to load
+        setProductImageUrl('https://via.placeholder.com/200x200?text=Sniper+DDVP');
+      }
+    };
+    
+    getProductImage();
+  }, []);
   const updateProductQuantity = (productId: string, newQuantity: number) => {
     setProducts(products.map(product => 
       product.id === productId ? { ...product, quantity: Math.max(0, newQuantity) } : product
@@ -203,7 +224,7 @@ Merci pour votre commande !`;
                   </div>
                   <div className="w-32 h-32 mx-auto mb-4 rounded-xl overflow-hidden bg-white border border-gray-200">
                     <img 
-                      src="https://www.dropbox.com/scl/fi/hwzm0ufziwicmjuhm6av6/sniper_bottle.jpg?rlkey=x9mayoavo1l1y28zyaxjyzwar&st=luxdfkuw&dl=0" 
+                      src={productImageUrl || 'https://via.placeholder.com/200x200?text=Loading...'}
                       alt={product.name}
                       className="w-full h-full object-contain"
                     />
