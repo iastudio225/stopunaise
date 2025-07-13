@@ -110,7 +110,8 @@ function App() {
     }, 0);
     const isFreeDelivery = totalVolume >= 500;
     
-    const delivery = isFreeDelivery ? 0 : (selectedMunicipality?.deliveryFee || 0);
+    // Only add delivery fee if municipality is selected and delivery is not free
+    const delivery = selectedMunicipality ? (isFreeDelivery ? 0 : selectedMunicipality.deliveryFee) : 0;
     const total = subtotal + dosingKit + delivery;
     
     setTotals({
