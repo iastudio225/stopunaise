@@ -181,11 +181,11 @@ Merci pour votre commande !`;
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="h-15 w-15 object-contain" />
+                <img src={logoUrl} alt="Logo" className="h-10 w-10 object-contain" />
               ) : (
                 <Bug className="h-8 w-8 text-red-600" />
               )}
-              <h1 className="text-2xl font-bold text-gray-900">Sniper DDVP</h1>
+              
             </div>
             <div className="flex items-center space-x-2">
               <Shield className="h-5 w-5 text-blue-600" />
