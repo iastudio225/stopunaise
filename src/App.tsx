@@ -181,7 +181,7 @@ Merci pour votre commande !`;
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="h-13 w-13 object-contain" />
+                <img src={logoUrl} alt="Logo" className="h-13 w-13 " />
               ) : (
                 <Bug className="h-8 w-8 text-red-600" />
               )}
