@@ -201,8 +201,12 @@ Merci pour votre commande !`;
                   <div className="inline-block bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium mb-4">
                     NOUVEAU
                   </div>
-                  <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-b from-red-500 to-red-600 rounded-xl flex items-center justify-center">
-                    <Droplets className="h-16 w-16 text-white" />
+                  <div className="w-32 h-32 mx-auto mb-4 rounded-xl overflow-hidden bg-white border border-gray-200">
+                    <img 
+                      src="https://www.dropbox.com/scl/fi/hwzm0ufziwicmjuhm6av6/sniper_bottle.jpg?rlkey=x9mayoavo1l1y28zyaxjyzwar&st=luxdfkuw&dl=0" 
+                      alt={product.name}
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 mb-2">{product.name}</h4>
                   <p className="text-3xl font-bold text-blue-600 mb-4">{product.price.toLocaleString()} CFA</p>
