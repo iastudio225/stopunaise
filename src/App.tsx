@@ -206,7 +206,7 @@ Merci pour votre commande !`;
             Sniper DDVP
           </h2>
           <p className="text-xl md:text-2xl mb-8 opacity-90">
-            L'insecticide professionnel pour une protection totale
+            La solution radicale contre les nuisibles!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <div className="flex items-center space-x-2">
