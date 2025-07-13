@@ -484,11 +484,11 @@ Merci pour votre commande !`;
           <div className="flex items-center justify-center space-x-6">
             <div className="flex items-center space-x-2">
               <Phone className="h-4 w-4" />
-              <span className="text-sm">+225 XX XX XX XX XX</span>
+              <span className="text-sm">+225 05 84 75 37 43 / 05 56 52 06 04</span>
             </div>
             <div className="flex items-center space-x-2">
               <Mail className="h-4 w-4" />
-              <span className="text-sm">contact@sniperddvp.com</span>
+              <span className="text-sm">stopunaise225@gmail.com</span>
             </div>
           </div>
         </div>
