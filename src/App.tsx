@@ -155,14 +155,14 @@ Merci pour votre commande !`;
 
   const handleWhatsAppOrder = () => {
     const message = encodeURIComponent(generateOrderSummary());
-    const whatsappUrl = `https://wa.me/+2250000000000?text=${message}`;
+    const whatsappUrl = `https://wa.me/+2250556520604?text=${message}`;
     window.open(whatsappUrl, '_blank');
   };
 
   const handleEmailOrder = () => {
     const subject = encodeURIComponent('Commande Sniper DDVP');
     const body = encodeURIComponent(generateOrderSummary());
-    const emailUrl = `mailto:contact@sniperddvp.com?subject=${subject}&body=${body}`;
+    const emailUrl = `mailto:stopunaise225@gmail.com?subject=${subject}&body=${body}`;
     window.open(emailUrl, '_blank');
   };
 
@@ -478,7 +478,7 @@ Merci pour votre commande !`;
             ) : (
               <Bug className="h-6 w-6" />
             )}
-            <span className="text-xl font-bold">Sniper DDVP</span>
+            <span className="text-xl font-bold">Sniper DDVP 1000EC</span>
           </div>
           <p className="text-gray-400 mb-4">Protection professionnelle garantie</p>
           <div className="flex items-center justify-center space-x-6">
