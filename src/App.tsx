@@ -450,15 +450,6 @@ Merci pour votre commande !`;
               <MessageCircle className="h-5 w-5" />
               <span>Commander via WhatsApp</span>
             </button>
-            
-            <button
-              onClick={handleEmailOrder}
-              disabled={!isOrderValid()}
-              className="flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-8 py-4 rounded-xl font-medium transition-colors"
-            >
-              <Mail className="h-5 w-5" />
-              <span>Commander par Email</span>
-            </button>
           </div>
           
           {!isOrderValid() && (
