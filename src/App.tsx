@@ -58,6 +58,7 @@ function App() {
   });
   
   const [productImageUrl, setProductImageUrl] = useState<string>('');
+  const [logoUrl, setLogoUrl] = useState<string>('');
 
   const dosingKitPrice = 1000;
 
@@ -77,7 +78,20 @@ function App() {
       }
     };
     
+    const getLogo = async () => {
+      try {
+        const { data } = supabase.storage
+          .from('products')
+          .getPublicUrl('logo_stopunaise.png');
+        
+        setLogoUrl(data.publicUrl);
+      } catch (error) {
+        console.error('Error loading logo:', error);
+      }
+    };
+    
     getProductImage();
+    getLogo();
   }, []);
   const updateProductQuantity = (productId: string, newQuantity: number) => {
     setProducts(products.map(product => 
@@ -166,7 +180,11 @@ Merci pour votre commande !`;
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <Bug className="h-8 w-8 text-red-600" />
+              {logoUrl ? (
+                <img src={logoUrl} alt="Logo" className="h-8 w-8 object-contain" />
+              ) : (
+                <Bug className="h-8 w-8 text-red-600" />
+              )}
               <h1 className="text-2xl font-bold text-gray-900">Sniper DDVP</h1>
             </div>
             <div className="flex items-center space-x-2">
@@ -455,7 +473,11 @@ Merci pour votre commande !`;
       <footer className="bg-gray-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center space-x-2 mb-4">
-            <Bug className="h-6 w-6" />
+            {logoUrl ? (
+              <img src={logoUrl} alt="Logo" className="h-6 w-6 object-contain" />
+            ) : (
+              <Bug className="h-6 w-6" />
+            )}
             <span className="text-xl font-bold">Sniper DDVP</span>
           </div>
           <p className="text-gray-400 mb-4">Protection professionnelle garantie</p>
