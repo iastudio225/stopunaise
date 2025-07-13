@@ -56,8 +56,6 @@ function App() {
     isFreeDelivery: false
   });
 
-  const [includeDossingKit, setIncludeDossingKit] = useState(false);
-
   const dosingKitPrice = 1000;
 
   const updateProductQuantity = (productId: string, newQuantity: number) => {
@@ -95,7 +93,7 @@ function App() {
       .map(p => `${p.name} x${p.quantity} = ${(p.price * p.quantity).toLocaleString()} CFA`)
       .join('\n');
     
-    const dosingKitText = includeDossingKit ? `Kit de dosage: ${dosingKitPrice.toLocaleString()} CFA` : '';
+    const dosingKitText = dosingKitQuantity > 0 ? `Kit de dosage x${dosingKitQuantity}: ${(dosingKitQuantity * dosingKitPrice).toLocaleString()} CFA` : '';
     const deliveryText = totals.isFreeDelivery 
       ? `Livraison: GRATUITE (2+ bouteilles 250ml)` 
       : `Livraison (${selectedMunicipality?.name}): ${totals.delivery.toLocaleString()} CFA`;
@@ -229,24 +227,35 @@ Merci pour votre commande !`;
 
           {/* Dosing Kit Option */}
           <div className="max-w-2xl mx-auto mt-12 bg-blue-50 rounded-xl p-6 border border-blue-200">
-            <div className="flex items-center space-x-4">
-              <input
-                type="checkbox"
-                id="dosing-kit"
-                checked={includeDossingKit}
-                onChange={(e) => setIncludeDossingKit(e.target.checked)}
-                className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500"
-              />
-              <label htmlFor="dosing-kit" className="flex-1 cursor-pointer">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <Droplets className="h-5 w-5 text-blue-600" />
-                    <span className="text-lg font-medium text-gray-900">Ajouter un kit de dosage</span>
-                  </div>
-                  <span className="text-lg font-bold text-blue-600">+{dosingKitPrice.toLocaleString()} CFA</span>
-                </div>
-                <p className="text-sm text-gray-600 mt-1">Kit professionnel pour un dosage précis et sécurisé</p>
-              </label>
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-2">
+                <Droplets className="h-5 w-5 text-blue-600" />
+                <span className="text-lg font-medium text-gray-900">Kit de dosage professionnel</span>
+              </div>
+              <span className="text-lg font-bold text-blue-600">{dosingKitPrice.toLocaleString()} CFA / unité</span>
+            </div>
+            <p className="text-sm text-gray-600 mb-4">Kit professionnel pour un dosage précis et sécurisé</p>
+            
+            <div className="flex items-center justify-center space-x-4">
+              <button
+                onClick={() => setDosingKitQuantity(Math.max(0, dosingKitQuantity - 1))}
+                className="w-10 h-10 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-colors"
+                disabled={dosingKitQuantity <= 0}
+              >
+                <span className="text-lg font-bold">−</span>
+              </button>
+              <div className="text-center">
+                <span className="text-2xl font-bold w-16 inline-block">{dosingKitQuantity}</span>
+                <p className="text-xs text-gray-500 mt-1">
+                  {dosingKitQuantity > 0 ? `Total: ${(dosingKitQuantity * dosingKitPrice).toLocaleString()} CFA` : 'Aucun kit'}
+                </p>
+              </div>
+              <button
+                onClick={() => setDosingKitQuantity(dosingKitQuantity + 1)}
+                className="w-10 h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-full flex items-center justify-center transition-colors"
+              >
+                <span className="text-lg font-bold">+</span>
+              </button>
             </div>
           </div>
         </div>
@@ -354,10 +363,10 @@ Merci pour votre commande !`;
                 </div>
               ))}
               
-              {includeDossingKit && (
+              {dosingKitQuantity > 0 && (
                 <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                  <span className="text-gray-700">Kit de dosage</span>
-                  <span className="font-medium">{dosingKitPrice.toLocaleString()} CFA</span>
+                  <span className="text-gray-700">Kit de dosage x{dosingKitQuantity}</span>
+                  <span className="font-medium">{(dosingKitQuantity * dosingKitPrice).toLocaleString()} CFA</span>
                 </div>
               )}
               
