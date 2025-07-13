@@ -68,9 +68,12 @@ function App() {
     const subtotal = products.reduce((sum, product) => sum + (product.price * product.quantity), 0);
     const dosingKit = dosingKitQuantity * dosingKitPrice;
     
-    // Check for free delivery (2+ bottles of 250ml)
-    const bottles250ml = products.find(p => p.id === '250ml')?.quantity || 0;
-    const isFreeDelivery = bottles250ml >= 2;
+    // Check for free delivery (500ml or more total volume)
+    const totalVolume = products.reduce((sum, product) => {
+      const volume = parseInt(product.volume.replace('ml', ''));
+      return sum + (volume * product.quantity);
+    }, 0);
+    const isFreeDelivery = totalVolume >= 500;
     
     const delivery = isFreeDelivery ? 0 : (selectedMunicipality?.deliveryFee || 0);
     const total = subtotal + dosingKit + delivery;
@@ -94,8 +97,8 @@ function App() {
       .join('\n');
     
     const dosingKitText = dosingKitQuantity > 0 ? `Kit de dosage x${dosingKitQuantity}: ${(dosingKitQuantity * dosingKitPrice).toLocaleString()} CFA` : '';
-    const deliveryText = totals.isFreeDelivery 
-      ? `Livraison: GRATUITE (2+ bouteilles 250ml)` 
+    const deliveryText = totals.isFreeDelivery
+      ? `Livraison: GRATUITE (500ml ou plus)` 
       : `Livraison (${selectedMunicipality?.name}): ${totals.delivery.toLocaleString()} CFA`;
     
     return `🛒 COMMANDE SNIPER DDVP
@@ -340,7 +343,7 @@ Merci pour votre commande !`;
                 </p>
                 {totals.isFreeDelivery && (
                   <p className="text-sm text-green-700 font-medium mt-1">
-                    🎉 Livraison GRATUITE (2+ bouteilles 250ml)
+                    🎉 Livraison GRATUITE (500ml ou plus)
                   </p>
                 )}
               </div>
@@ -373,7 +376,7 @@ Merci pour votre commande !`;
               {selectedMunicipality && (
                 <div className="flex justify-between items-center py-2 border-b border-gray-200">
                   <span className="text-gray-700">
-                    Livraison {totals.isFreeDelivery ? '(GRATUITE)' : `(${selectedMunicipality.name})`}
+                    Livraison {totals.isFreeDelivery ? '(GRATUITE - 500ml+)' : `(${selectedMunicipality.name})`}
                   </span>
                   <span className={`font-medium ${totals.isFreeDelivery ? 'text-green-600' : ''}`}>
                     {totals.isFreeDelivery ? '0' : totals.delivery.toLocaleString()} CFA
