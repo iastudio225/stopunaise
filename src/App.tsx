@@ -469,7 +469,7 @@ Merci pour votre commande !`;
             ) : (
               <Bug className="h-6 w-6" />
             )}
-            <span className="text-xl font-bold">Sniper DDVP 1000EC</span>
+            <span className="text-xl font-bold">Stopunaise</span>
           </div>
           <p className="text-gray-400 mb-4">Protection professionnelle garantie</p>
           <div className="flex items-center justify-center space-x-6">
