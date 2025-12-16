@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+<<<<<<< HEAD
 
 @layer base {
   html {
@@ -107,3 +108,5 @@
 .zoom-pulse {
   animation: zoomPulse 2s ease-in-out infinite;
 }
+=======
+>>>>>>> f96d4a8f91fad3f8d5e9afc41515a07880f2b119
